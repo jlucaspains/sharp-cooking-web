@@ -30,7 +30,6 @@ async function autoSync() {
 
 onMounted(async () => {
   await i18nextPromise;
-  document.body.classList.add("dark:bg-theme-gray");
   document.documentElement.lang = i18next.resolvedLanguage ?? "en";
   window.history.scrollRestoration = "manual"
 
