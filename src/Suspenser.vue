@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import App from './App.vue'
 
+document.body.classList.add("dark:bg-theme-gray");
 </script>
 
 <template>

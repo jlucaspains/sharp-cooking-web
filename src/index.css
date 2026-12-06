@@ -25,33 +25,33 @@
   }
 }
 
-html {
-  min-height: calc(100% + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-
 /*
-  iOS 27 standalone PWAs no longer draw under the status bar; iOS tints the
-  status bar with body's background-color. Give body the top bar color, then
-  cover it with a solid image layer of the real page color so it's never seen.
-  html carries the page color for the canvas (overscroll, safe-area padding).
+  iOS 26.1+/27 standalone PWAs ignore `black-translucent`: the web view starts
+  below the status bar and iOS paints that band with the root (canvas)
+  background. Make the canvas the header color so the band matches the top
+  bar, and let body carry the actual page background.
 */
 html {
-  --page-bg: #ffffff;
-  background-color: var(--page-bg);
+  background-color: var(--color-theme-primary);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    --page-bg: var(--color-theme-gray);
+@layer base {
+  body {
+    min-height: calc(100dvh + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background-color: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: var(--color-theme-gray);
+    }
   }
 }
 
 body {
   -webkit-tap-highlight-color: transparent;
-  background-color: var(--color-theme-primary);
-  background-image: linear-gradient(var(--page-bg), var(--page-bg));
 }
 @media print {
   .no-print {
