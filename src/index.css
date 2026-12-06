@@ -25,29 +25,10 @@
   }
 }
 
-/*
-  iOS 26.1+/27 standalone PWAs ignore `black-translucent`: the web view starts
-  below the status bar and iOS paints that band with the root (canvas)
-  background. Make the canvas the header color so the band matches the top
-  bar, and let body carry the actual page background.
-*/
 html {
-  background-color: var(--color-theme-primary);
-}
-
-@layer base {
-  body {
-    min-height: calc(100dvh + env(safe-area-inset-top));
-    padding: env(safe-area-inset-top) env(safe-area-inset-right)
-      env(safe-area-inset-bottom) env(safe-area-inset-left);
-    background-color: #ffffff;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      background-color: var(--color-theme-gray);
-    }
-  }
+  min-height: calc(100% + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 body {
