@@ -31,9 +31,9 @@
   background. Make the canvas the header color so the band matches the top
   bar, and let body carry the actual page background.
 */
-html {
+/* html {
   background-color: var(--color-theme-primary);
-}
+} */
 
 @layer base {
   body {
