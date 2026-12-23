@@ -9,6 +9,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      - dependency-name: "typescript" # ts 7 unsupported as of dec 2026
     groups:
       dependencies:
         patterns:
