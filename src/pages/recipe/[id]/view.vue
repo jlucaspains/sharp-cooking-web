@@ -159,6 +159,14 @@ function setupMenuOptions() {
       text: t("pages.recipe.id.index.more"),
       children: [
         {
+          text: t("pages.recipe.id.index.editTooltip"),
+          action: editItem,
+        },
+        {
+          text: t("pages.recipe.id.index.printTooltip"),
+          action: printItem,
+        },
+        {
           text: t("pages.recipe.id.index.delete"),
           action: confirmDeleteItem,
         },
@@ -506,24 +514,6 @@ function nutritionHasValues(): boolean {
               shadow-md
               hover:shadow-lg
               transition duration-150 ease-in-out
-            " :title="t('pages.recipe.id.index.editTooltip')" data-testid="edit-button" @click="editItem">
-            <svg class="h-5 w-5 text-white m-auto" width="24" height="24" viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-            </svg>
-          </button>
-          <button class="
-              w-12
-              h-12
-              rounded-full
-              bg-theme-primary
-              hover:bg-theme-secondary
-              focus:bg-theme-secondary
-              focus:shadow-lg
-              shadow-md
-              hover:shadow-lg
-              transition duration-150 ease-in-out
             " :title="t('pages.recipe.id.index.keepScreenOnTooltip')" data-testid="toggle-screen-button"
             @click="toggleScreenLight">
             <svg class="h-5 w-5 text-white m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -569,26 +559,6 @@ function nutritionHasValues(): boolean {
               <path stroke="none" d="M0 0h24v24H0z" />
               <circle cx="12" cy="12" r="9" />
               <polyline points="12 7 12 12 15 15" />
-            </svg>
-          </button>
-          <button class="
-              w-12
-              h-12
-              rounded-full
-              bg-theme-primary
-              hover:bg-theme-secondary
-              focus:bg-theme-secondary
-              focus:shadow-lg
-              shadow-md
-              hover:shadow-lg
-              transition duration-150 ease-in-out
-            " :title="t('pages.recipe.id.index.printTooltip')" data-testid="print-button" @click="printItem">
-            <svg class="h-5 w-5 text-white m-auto" width="24" height="24" viewBox="0 0 24 24" stroke-width="2"
-              stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path stroke="none" d="M0 0h24v24H0z" />
-              <path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" />
-              <path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" />
-              <rect x="7" y="13" width="10" height="8" rx="2" />
             </svg>
           </button>
           <button class="
