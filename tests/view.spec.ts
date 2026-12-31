@@ -68,13 +68,34 @@ test('ingredients render as a plain list without a completion checkbox', async (
   await expect(page.locator('[role="checkbox"]')).toHaveCount(2);
 });
 
-test('edit button navigates to the edit page', async ({ page }) => {
+test('edit menu item navigates to the edit page', async ({ page }) => {
   await createRecipe(page, 2, "New Bread", 5, ["100g flour"], ["Bake it for 30 min"]);
   await page.goto('#/recipe/2/view');
 
-  await page.getByTestId('edit-button').click();
+  await expect(page.getByText('100g flour')).toBeVisible();
+  await page.getByTestId('topbar-options').click();
+  await page.getByRole('menuitem', { name: 'Edit' }).click();
 
   await expect(page).toHaveURL(new RegExp(".*recipe/2/edit"));
+});
+
+test('edit and print are menu items instead of round buttons', async ({ page }) => {
+  await createRecipe(page, 2, "New Bread", 5, ["100g flour"], ["Bake it for 30 min"]);
+  await page.goto('#/recipe/2/view');
+
+  await expect(page.getByTestId('multiplier-button')).toBeVisible();
+  await expect(page.getByTestId('edit-button')).toHaveCount(0);
+  await expect(page.getByTestId('print-button')).toHaveCount(0);
+
+  await page.getByTestId('topbar-options').click();
+  await expect(page.getByRole('menuitem')).toHaveText([
+    'Edit',
+    'Print',
+    'Delete',
+    'Share Recipe Text',
+    /Share/,
+    /Share/,
+  ]);
 });
 
 test('change size updates ingredient quantities', async ({ page }) => {
@@ -112,7 +133,9 @@ test('print recipe', async ({ page }) => {
   await page.goto('/');
   await page.getByText('Print Bread').first().click();
   await expect(page).toHaveURL(new RegExp(".*recipe/2/view"));
-  await page.getByTestId('print-button').click();
+  await expect(page.getByText('100g flour')).toBeVisible();
+  await page.getByTestId('topbar-options').click();
+  await page.getByRole('menuitem', { name: 'Print' }).click();
 
   await expect(page).toHaveURL(new RegExp(/.*\/recipe\/2\/print/));
   await expect(page.getByTestId('recipe-title')).toHaveText('Print Bread');
@@ -236,7 +259,7 @@ test('Recipe with diet tags shows tag icons on the view page', async ({ page }) 
   await page.waitForTimeout(500);
   await page.goto('#/recipe/2/view');
 
-  await expect(page.getByTestId('edit-button')).toBeVisible();
+  await expect(page.getByTestId('multiplier-button')).toBeVisible();
   await expect(page).toHaveURL(/.*\/recipe\/2\/view$/);
   await expect(page.getByRole('img', { name: 'Vegan' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Gluten free' })).toBeVisible();
@@ -249,7 +272,7 @@ test('Recipe with no diet tags shows no tag icons', async ({ page }) => {
   await page.waitForTimeout(500);
   await page.goto('#/recipe/2/view');
 
-  await expect(page.getByTestId('edit-button')).toBeVisible();
+  await expect(page.getByTestId('multiplier-button')).toBeVisible();
   await expect(page).toHaveURL(/.*\/recipe\/2\/view$/);
   await expect(page.getByRole('img', { name: 'Vegan' })).not.toBeVisible();
 });
